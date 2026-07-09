@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { useState, useRef, TouchEvent } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 /**
  * @license
@@ -123,12 +124,14 @@ export default function App() {
   const fontSize = `${baseSize * zoomLevel}px`;
 
   return (
-    <div 
-      className="min-h-screen bg-vibrant-pink p-6 md:p-10 grid grid-rows-[auto_1fr_auto] md:grid-rows-[80px_1fr_120px] gap-8 h-screen box-border overflow-hidden select-none touch-none"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-    >
+    <>
+      <Analytics />
+      <div 
+        className="min-h-screen bg-vibrant-pink p-6 md:p-10 grid grid-rows-[auto_1fr_auto] md:grid-rows-[80px_1fr_120px] gap-8 h-screen box-border overflow-hidden select-none touch-none"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
       {/* Header Section */}
       <header className="flex flex-col sm:flex-row justify-center items-center z-20 gap-4">
         <div className="font-black text-2xl tracking-tighter bg-vibrant-black text-white px-4 py-2 rounded-xl shadow-[4px_4px_0_#000]">
@@ -219,5 +222,6 @@ export default function App() {
         </div>
       </nav>
     </div>
+    </>
   );
 }
